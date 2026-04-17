@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}WordVault — Review{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">Review</h1>
+  <p class="page-sub">Spaced repetition — words due today</p>
+</div>
+
+<!-- Empty state -->
+<div id="review-empty" style="display:none">
+  <div class="review-done-card">
+    <div class="review-done-icon">✦</div>
+    <h2 class="review-done-title">All caught up!</h2>
+    <p class="review-done-sub">No words due for review today. Come back tomorrow or <a href="/">add more words</a>.</p>
+  </div>
+</div>
+
+<!-- Progress bar -->
+<div id="review-progress-wrap" style="display:none">
+  <div class="progress-meta">
+    <span id="progress-label">0 / 0</span>
+    <span id="progress-pct">0%</span>
+  </div>
+  <div class="progress-bar-track">
+    <div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
+  </div>
+</div>
+
+<!-- Flashcard -->
+<div id="flashcard-wrap" style="display:none">
+  <div class="flashcard" id="flashcard">
+    <div class="flashcard-front">
+      <div class="fc-word" id="fc-word"></div>
+      <div class="fc-phonetic" id="fc-phonetic"></div>
+      <div class="fc-pos" id="fc-pos"></div>
+      <button class="btn btn--ghost fc-reveal-btn" id="reveal-btn">Reveal definition</button>
+    </div>
+
+    <div class="flashcard-back" id="flashcard-back" style="display:none">
+      <div class="fc-word fc-word--sm" id="fc-word-back"></div>
+      <div class="fc-definition" id="fc-definition"></div>
+      <div class="fc-example" id="fc-example"></div>
+
+      <div class="rating-row">
+        <button class="rating-btn rating-btn--again" data-rating="again">
+          <span class="rating-label">Again</span>
+          <span class="rating-interval">today</span>
+        </button>
+        <button class="rating-btn rating-btn--hard" data-rating="hard">
+          <span class="rating-label">Hard</span>
+          <span class="rating-interval">+1 day</span>
+        </button>
+        <button class="rating-btn rating-btn--good" data-rating="good">
+          <span class="rating-label">Good</span>
+          <span class="rating-interval">calculated</span>
+        </button>
+        <button class="rating-btn rating-btn--easy" data-rating="easy">
+          <span class="rating-label">Easy</span>
+          <span class="rating-interval">long break</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Session complete banner (shown after all cards done) -->
+<div id="session-complete" style="display:none">
+  <div class="review-done-card">
+    <div class="review-done-icon">✦</div>
+    <h2 class="review-done-title">Session complete!</h2>
+    <p class="review-done-sub" id="session-summary"></p>
+    <a href="/" class="btn btn--primary" style="margin-top:1.5rem">Back to Vault</a>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/review.js') }}"></script>
+{% endblock %}

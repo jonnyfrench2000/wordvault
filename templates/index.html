@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}WordVault — Add Word{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">Add a Word</h1>
+  <p class="page-sub">Type any word to fetch its definition</p>
+</div>
+
+<!-- Stats bar -->
+<div class="stats-bar" id="stats-bar">
+  <div class="stat">
+    <span class="stat-num" id="stat-total">—</span>
+    <span class="stat-label">saved</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat">
+    <span class="stat-num stat-num--accent" id="stat-due">—</span>
+    <span class="stat-label">due today</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat">
+    <span class="stat-num stat-num--muted" id="stat-learned">—</span>
+    <span class="stat-label">mastered</span>
+  </div>
+</div>
+
+<!-- Lookup form -->
+<div class="lookup-section">
+  <div class="lookup-row">
+    <input
+      class="field-input lookup-input"
+      type="text"
+      id="word-input"
+      placeholder="e.g. ephemeral"
+      autocomplete="off"
+      autocapitalize="none"
+      spellcheck="false"
+    >
+    <button class="btn btn--primary" id="lookup-btn">Look up</button>
+  </div>
+</div>
+
+<!-- Result card -->
+<div class="result-card" id="result-card" style="display:none">
+  <div class="result-header">
+    <div>
+      <h2 class="result-word" id="result-word"></h2>
+      <span class="result-phonetic" id="result-phonetic"></span>
+    </div>
+    <span class="result-pos" id="result-pos"></span>
+  </div>
+  <div class="result-def" id="result-def"></div>
+  <div class="result-example-wrap" id="result-example-wrap">
+    <div class="result-example" id="result-example"></div>
+  </div>
+  <div class="result-actions">
+    <button class="btn btn--primary" id="save-btn">Save to Vault</button>
+    <button class="btn btn--ghost" id="discard-btn">Discard</button>
+  </div>
+</div>
+
+<!-- Error message -->
+<div class="alert alert--error" id="lookup-error" style="display:none"></div>
+
+<!-- Saved words list -->
+<div class="words-section">
+  <h2 class="section-title">Your Vault</h2>
+  <div id="words-list" class="words-list">
+    <p class="empty-state">No words saved yet. Start by looking one up above.</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endblock %}
